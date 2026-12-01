@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Tour from '../components/Tour.astro';
+import Hero from '../components/Hero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Esploso from '../components/Esploso.astro';
 import ProjectStrip from '../components/ProjectStrip.astro';
@@ -25,12 +25,12 @@ const words = statement.split(' ');
   description="Showroom e studio di design d’interni a Treviglio, nel complesso Alcentro. Martedì e mercoledì su appuntamento: prenota allo 0363 57152."
   loader
 >
-  <Tour />
+  <Hero />
 
-  <!-- 05 · IL LAB -->
+  <!-- 02 · IL LAB -->
   <section class="section lab" id="il-lab" aria-labelledby="lab-title">
     <div class="wrap">
-      <SectionHead tav="05" title="Il Lab" id="lab-title" nota="D-Labdesign by Arredamenti Salini" size="h3" />
+      <SectionHead tav="02" title="Il Lab" id="lab-title" nota="D-Labdesign by Arredamenti Salini" size="h3" />
       <p class="lab__statement" data-ink>
         {words.map((w) => <span class="ink-w">{w} </span>)}
       </p>
@@ -56,11 +56,11 @@ const words = statement.split(' ');
     </div>
   </section>
 
-  <!-- 06 · VOLUMI E MATERIALI -->
+  <!-- 03 · VOLUMI E MATERIALI -->
   <section class="vm" id="volumi-e-materiali" aria-labelledby="vm-title" data-esploso-scroll data-start="top top" data-end="bottom bottom">
     <div class="vm__inner wrap">
       <div class="vm__text">
-        <SectionHead tav="06" title="Volumi e materiali" id="vm-title" nota="Esploso" />
+        <SectionHead tav="03" title="Volumi e materiali" id="vm-title" nota="Esploso" />
         <p class="lead">Dove i volumi incontrano i materiali, un pezzo si apre e mostra i suoi strati.</p>
         <ol class="vm__legend" role="list">
           <li><span class="mono">1</span> Vetro <a class="link" href="/progetti/negozio-tabaccheria/">Negozio | Tabaccheria</a></li>
@@ -80,16 +80,16 @@ const words = statement.split(' ');
     </div>
   </section>
 
-  <!-- 07 · PROGETTI -->
+  <!-- 04 · PROGETTI -->
   <ProjectStrip />
 
-  <!-- 08 · THE OPENING -->
+  <!-- 05 · THE OPENING -->
   <section class="section on-dark opening" id="the-opening" aria-labelledby="opening-title">
     <div class="wrap">
-      <SectionHead tav="08" title="The Opening" id="opening-title" nota={OPENING.dataTesto} />
+      <SectionHead tav="05" title="The Opening" id="opening-title" nota={OPENING.dataTesto} />
       <div class="opening__intro">
         <p class="lead">
-          L’inaugurazione dello Space Concept D-Labdesign. Il provino della serata: le foto cerchiate in rosso sono quelle del nostro tour.
+          L’inaugurazione dello Space Concept D-Labdesign. Il provino della serata: le foto cerchiate in rosso sono quelle della visita allo studio, nella pagina Il Lab.
         </p>
         <a class="btn btn--light" href="/the-opening/">Tutte le foto</a>
       </div>
@@ -97,18 +97,18 @@ const words = statement.split(' ');
     </div>
   </section>
 
-  <!-- 09 · VIDEO -->
+  <!-- 06 · VIDEO -->
   <section class="section video" id="video" aria-labelledby="video-title">
     <div class="wrap video__grid">
-      <SectionHead tav="09" title="Video" id="video-title" nota="Inaugurazione" />
+      <SectionHead tav="06" title="Video" id="video-title" nota="Inaugurazione" />
       <ConsentVideo youtubeId="s1OqLSYq2kc" title="Il video dell’inaugurazione: dai preparativi alla serata" poster={poster} posterAlt="L’interno dello showroom la sera dell’inaugurazione." />
     </div>
   </section>
 
-  <!-- 10 · NEWS -->
+  <!-- 07 · NEWS -->
   <section class="section news-sec" id="news" aria-labelledby="news-title">
     <div class="wrap">
-      <SectionHead tav="10" title="News" id="news-title" nota="Ultime notizie" />
+      <SectionHead tav="07" title="News" id="news-title" nota="Ultime notizie" />
       <div class="news-sec__list">
         <NewsList limit={3} />
         <a class="btn btn--ghost" href="/news/">Tutte le news</a>
@@ -116,7 +116,7 @@ const words = statement.split(' ');
     </div>
   </section>
 
-  <!-- 11 · VIENI A TROVARCI -->
+  <!-- 08 · VIENI A TROVARCI -->
   <Visit />
 
   <Closing />

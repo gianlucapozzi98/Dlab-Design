@@ -1,6 +1,8 @@
 # IMMAGINI — catalogo
 
-Tutte le immagini del sito sono **foto vere del cliente**, scaricate il 22/11/2026 dal suo sito attuale (d-labdesign.it). **Nessuna immagine stock e nessuna immagine generata con AI.** Nessun ritocco: le foto sono solo ridimensionate e compresse (AVIF/WebP) in fase di build.
+Tutte le foto del sito sono **foto vere del cliente**, scaricate il 22/11/2026 dal suo sito attuale (d-labdesign.it). Nessuna immagine stock. Nessun ritocco: le foto sono solo ridimensionate e compresse (AVIF/WebP) in fase di build.
+
+**Eccezione, dal 01/12/2026: l'hero della home** usa due immagini **illustrative** (vedi «Hero» in fondo), dichiarate sul sito come «Immagine illustrativa».
 
 > **Da fare con il cliente:** confermare autore e diritti d’uso di ogni foto, raccogliere le liberatorie per le persone riconoscibili (inaugurazione 2012) o sostituire quelle foto, e fornire gli **originali ad alta risoluzione** (le foto dell’inaugurazione sono a 1000 px).
 
@@ -70,3 +72,12 @@ Le 4 foto del tour inviate da Gianluca tramite Google Foto **non sono state usat
 | Pianta di CASA \| 01 | **Disegno reale** del cliente (foto del disegno a mano) | «Disegno di progetto · dal cliente» |
 | Marchio (`src/components/Logo.astro`, icone in `public/`) | Ricostruzione vettoriale PROVVISORIA dal raster 160×80 | Da sostituire col file ufficiale |
 
+## Hero (timelapse della home)
+
+| File | Cosa mostra | Origine | Diritti | Qualità | Uso | Testo alternativo |
+|---|---|---|---|---|---|---|
+| `src/assets/hero/sorgenti/vuota.webp` | Soggiorno vuoto di giorno: pareti tortora, pavimento in legno, due finestre con tende, due lampade ad anello, porta bianca. | Fornita da Gianluca il 01/12/2026 | **Da confermare** (autore, licenza; se è un'immagine generata, con quale strumento e a quali condizioni) | 1672×941 | Primo fotogramma del timelapse | — (decorativa: `alt=""`) |
+| `src/assets/hero/sorgenti/finale.webp` | Lo stesso soggiorno arredato, di sera. | Fornita da Gianluca il 01/12/2026 | **Da confermare** (come sopra) | 1672×941 | Ultimo fotogramma; unica immagine con «riduci movimento» | Visualizzazione di un soggiorno arredato: divano grigio ad angolo con cuscini arancio e beige, mobile TV basso bianco e legno scuro, due tavolini sovrapposti, mensole bianche con libri e due lampade ad anello. |
+| `src/assets/hero/{vuota,guscio,finale}.jpg`, `src/assets/hero/livelli/*.png` | Elaborazioni delle due immagini sopra (allineamento, ritagli, ricostruzioni) | `npm run hero:layers` | Come le sorgenti | quadro 1672×882 | Piani del timelapse | — |
+
+Non mostrano lo studio né un lavoro del cliente: sul sito sono dichiarate «Immagine illustrativa» (FISSO 5 della direzione artistica). Se il cliente vuole un hero con un suo lavoro vero, servono le foto «prima» e «dopo» dello stesso ambiente, dalla stessa posizione.

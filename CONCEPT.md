@@ -1,5 +1,7 @@
 # CONCEPT — D-Labdesign
 
+> **Aggiornamento 01/12/2026.** L'hero della home non è più il tour «Lucido» a scroll descritto qui sotto: è un timelapse «Dal vuoto al progetto» (una stanza vuota che si arreda da sola, ~6 s, camera ferma). La visita in quattro foto resta nella pagina Il Lab. Il resto del concept (tavola, quote, cartigli, esploso) non cambia. Dettagli nel README, «Hero: il timelapse».
+
 Scritto il 22/11/2026. Base: `DIREZIONE-ARTISTICA-D-LABDESIGN.md` (fatti, FISSO, SPUNTO) + analisi del riferimento con un browser automatico + lettura del sito attuale del cliente.
 
 ---

@@ -1,5 +1,5 @@
 /**
- * Caricamento: una linea che si traccia con l'avanzamento reale (font + prima foto del tour).
+ * Caricamento: una linea che si traccia con l'avanzamento reale (font + prima foto dell'hero).
  * Massimo ~1,1 s, si salta con un clic o un tasto, una sola volta per sessione.
  * La prima foto è già nel markup: il caricatore non blocca nulla.
  */
@@ -19,7 +19,7 @@ export function initLoader() {
   let shown = 0;
   let finished = false;
 
-  const img = document.querySelector<HTMLImageElement>('[data-tour] .scene img');
+  const img = document.querySelector<HTMLImageElement>('img[fetchpriority="high"]');
   const steps: Promise<unknown>[] = [
     document.fonts ? document.fonts.ready : Promise.resolve(),
     img && !img.complete

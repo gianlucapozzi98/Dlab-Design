@@ -1,7 +1,9 @@
 # D-Labdesign — sito
 
 Nuovo sito di **D-Labdesign by Arredamenti Salini**, studio e showroom di design a Treviglio (BG).
-Concept: **«Lucido»**. Il sito si apre come una tavola da disegno: su una foto vera dello studio una matita ricalca le linee estratte dalla foto stessa, il lucido si solleva, la tavola si apre e si entra dalla porta fino all'interno. Analisi del riferimento, tre concept e scelta in [`CONCEPT.md`](CONCEPT.md).
+Concept: **«Lucido»** (tavola da disegno, linee di quota, cartigli). Analisi del riferimento, tre concept e scelta in [`CONCEPT.md`](CONCEPT.md).
+
+**Hero (dal 01/12/2026): «Dal vuoto al progetto».** La home si apre con un timelapse di circa 6 secondi, a camera ferma: una stanza vuota si arreda da sola, pezzo per pezzo (prima la parete attrezzata, poi mobili, tappeto, divano, tavolino, TV, quadri e oggetti), mentre la luce passa dal giorno alla sera. Sostituisce il tour d'ingresso a scroll. Le due immagini sono **illustrative** (non lo studio né un lavoro del cliente) e l'hero lo dichiara. Dettagli più sotto, in «Hero: il timelapse».
 
 Fonti: [`DIREZIONE-ARTISTICA-D-LABDESIGN.md`](DIREZIONE-ARTISTICA-D-LABDESIGN.md) e il sito attuale del cliente (vedi «Dati presi dal sito attuale»). Immagini: [`IMMAGINI.md`](IMMAGINI.md). Crediti: [`CREDITS.md`](CREDITS.md). Screenshot: `docs/screenshots/`.
 
@@ -10,7 +12,8 @@ Fonti: [`DIREZIONE-ARTISTICA-D-LABDESIGN.md`](DIREZIONE-ARTISTICA-D-LABDESIGN.md
 ## Stato in breve
 
 - **Pronto da vedere e da far approvare**, non da pubblicare così com'è: mancano le foto definitive del tour, il logo vettoriale, alcuni dati societari e la validazione dei testi legali (elenco più sotto).
-- Il tour usa **foto provvisorie vere** dello studio (inaugurazione 2012, Melting Studio), dichiarate come provvisorie nella pagina Il Lab (non nell'hero, per scelta del cliente).
+- La visita allo studio (pagina Il Lab, «Esplora lo studio») usa **foto provvisorie vere** dello studio (inaugurazione 2012, Melting Studio), dichiarate come provvisorie.
+- L'hero usa due immagini **illustrative** (stanza vuota e stanza arredata): origine e diritti da confermare (vedi [`IMMAGINI.md`](IMMAGINI.md)).
 - I moduli **non hanno ancora un backend**: senza `PUBLIC_FORM_ENDPOINT` preparano un'email e lo dicono chiaramente, senza mai scrivere «inviato».
 
 ## Comandi
@@ -38,7 +41,12 @@ Controlli automatici sul sito costruito (aggiungi `-- --external` per verificare
 ```bash
 npm run tour:trace
 ```
-Rigenera il rilievo a linee dalle foto del tour.
+Rigenera il rilievo a linee dalle foto del tour. Dal 01/12/2026 la home non lo usa più (il tour animato è stato sostituito dall'hero): lo script e i file `*.lines.svg` restano solo nel caso il tour torni.
+
+```bash
+npm run hero:layers
+```
+Rigenera i livelli del timelapse dell'hero (serve Python 3 con `numpy` e `opencv-python-headless`; vedi «Hero: il timelapse»).
 
 ## Stack
 
@@ -46,23 +54,35 @@ Astro 7 + TypeScript · GSAP + ScrollTrigger · Lenis (spento con *riduci movime
 
 ```
 src/
-  components/   Tour, Esploso, ProjectStrip, ContactSheet, Cartiglio, CookieBanner, AppointmentForm…
+  components/   Hero, Esploso, ProjectStrip, ContactSheet, Cartiglio, CookieBanner, AppointmentForm…
   content/      progetti/ studi/ news/   ← YAML modificabili da Keystatic
-  data/         site.ts (dati del cliente), tour.json, opening.ts, faq.ts
-  scripts/      motion.ts (Lenis+GSAP, curve uniche), tour.ts, consent.ts, forms.ts…
+  data/         site.ts (dati del cliente), hero.json (generato), tour.json, opening.ts, faq.ts
+  scripts/      motion.ts (Lenis+GSAP, curve uniche), hero.ts, consent.ts, forms.ts…
   styles/       tokens.css (palette, tipografia, spaziature, curve e durate), global.css
-scripts/        trace-tour.mjs (rilievo dalle foto), icons.mjs (favicon), verify.mjs (controlli)
+scripts/        hero-layers.py + hero-spec.json (livelli dell'hero), trace-tour.mjs (rilievo dalle foto), icons.mjs (favicon), verify.mjs (controlli)
 public/         .htaccess, _redirects, _headers, robots.txt, icone
 ```
 
-## Sostituire le foto del tour (quando arrivano)
+## Hero: il timelapse
+
+Come funziona (niente video: due immagini e una ventina di livelli, ~260 KB in tutto):
+
+- `src/assets/hero/sorgenti/` contiene le due immagini di partenza: `vuota.webp` (stanza vuota, giorno) e `finale.webp` (stanza arredata, sera).
+- `npm run hero:layers` (cioè `python3 scripts/hero-layers.py`) allinea la stanza vuota alla finale, ritaglia ogni arredo dalla finale (sagome in `scripts/hero-spec.json`, rifinite con GrabCut), ricostruisce ciò che sta sotto i pezzi che arrivano dopo e prepara un «guscio»: la stanza vuota con la luce della sera. Scrive `src/assets/hero/{vuota,guscio,finale}.jpg`, `src/assets/hero/livelli/*.png` e `src/data/hero.json`.
+- `src/components/Hero.astro` sovrappone i piani (vuota → guscio → arredi → finale); `src/scripts/hero.ts` costruisce la timeline GSAP dai tempi di `hero.json`.
+- Ordine e movimenti si cambiano in `scripts/hero-spec.json` (per ogni pezzo: `t` inizio, `d` durata, `tipo` `build`/`rise`/`drop`, `dir`, `dx`/`dy` in pixel della foto), poi si rilancia `npm run hero:layers`.
+- Parte da sola una volta (dopo il caricatore), dura ~6 s, si ferma fuori schermo e ha **Pausa / Riproduci / Rivedi** (WCAG 2.2.2). Con «riduci movimento» o senza JS si vede solo la stanza arredata. Per le verifiche: `window.__hero(0.5)` ferma il timelapse a metà.
+- Se arriva un **video vero** (per esempio generato da un modello video con primo e ultimo fotogramma), si può sostituire la pila di livelli con un `<video>` muto e in loop spento, tenendo la stessa tavola, la didascalia e il comando di pausa.
+
+Per cambiare stanza: sostituisci le due sorgenti (stessa inquadratura), ricalcola l'omografia (è in `hero-spec.json`), ridisegna i poligoni dei pezzi e rilancia lo script; controlla il risultato con `-- --debug cartella` (sagome sovrapposte).
+
+## Sostituire le foto della visita (pagina Il Lab)
 
 1. Salva le 4 foto originali, in ordine dall'esterno all'interno, come `src/assets/tour/tour-01.jpg` … `tour-04.jpg` (lato lungo almeno 2400 px).
-2. In `src/data/tour.json` aggiorna, per ogni scena, `alt`, `titolo`, `luogo` e `focus` (il punto verso cui avanza la camera, in frazioni 0–1). Nella scena con la porta aggiorna `door` (`[x, y, larghezza, altezza]` in frazioni): è il rettangolo che diventa la finestra sulla scena successiva. Aggiorna gli `hotspots` dell'interno, con etichette solo su ciò che si vede. Imposta `"provvisorio": false`.
-3. Esegui `npm run tour:trace` (aggiungi `-- --debug` per vedere le linee sovrapposte alla foto). Se una zona dà rumore (persone, piante), escludila con `trace.exclude`.
-4. Esegui `npm run build` e `npm run verify`.
+2. In `src/data/tour.json` aggiorna, per ogni scena, `alt`, `titolo` e `luogo`. Imposta `"provvisorio": false`.
+3. Esegui `npm run build` e `npm run verify`.
 
-Se il cliente fornisce panorami 360° o un video di cammino, si aggiunge «Esplora lo studio» con un visualizzatore leggero (Photo Sphere Viewer). Oggi quella pagina non c'è, perché il materiale non c'è.
+Se il cliente fornisce panorami 360° o un video di cammino, «Esplora lo studio» può diventare un visualizzatore leggero (Photo Sphere Viewer).
 
 ## Pannello contenuti (Keystatic)
 
@@ -136,6 +156,12 @@ Ogni pagina legale mostra in alto «BOZZA DA VALIDARE»; i campi mancanti sono e
 - Footer: REA, capitale sociale e PEC come segnaposto.
 
 ---
+
+## Verifica dell'hero (01/12/2026)
+
+- `astro check` 0 errori; `astro build` 24 pagine; `npm run verify` superato (ora controlla anche che l'hero sia dichiarato «Immagine illustrativa» e abbia il comando di pausa).
+- Chromium headless, 4G simulato e CPU ×4: LCP ~1,2 s (la stanza vuota, AVIF), hero ~260 KB; il timelapse parte dopo il caricatore, finisce in 6 s su «Rivedi»; Pausa e Rivedi funzionano; con «riduci movimento» la stanza arredata è ferma e i livelli non si scaricano.
+- Fotogrammi controllati a 1440 e 390 px. Le misure Lighthouse più sotto sono del 22/11 (con il tour): da ripetere.
 
 ## Verifica (22/11/2026)
 
