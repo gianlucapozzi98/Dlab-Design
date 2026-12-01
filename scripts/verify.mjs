@@ -148,9 +148,12 @@ for (const [f, h] of pages) {
 }
 const vm = home.includes('Schema illustrativo');
 if (!vm) fail('home: l’esploso non è dichiarato «Schema illustrativo»');
+// l'hero è una visualizzazione, non un lavoro del cliente: deve dirlo (DIREZIONE-ARTISTICA, FISSO 5)
+if (!home.includes('Immagine illustrativa')) fail('home: il timelapse dell’hero non è dichiarato «Immagine illustrativa»');
+if (!/data-hero-ctl/.test(home)) fail('home: manca il comando Pausa/Rivedi del timelapse (WCAG 2.2.2)');
 const lab = pages.get(path.join(DIST, 'il-lab', 'index.html')) ?? '';
 if (!lab.includes('Foto provvisorie')) warns.push('il-lab: le foto del tour non sono più dichiarate provvisorie (ok solo se sono arrivate le foto definitive)');
-ok('studi etichettati, esploso dichiarato schema');
+ok('studi etichettati, esploso dichiarato schema, hero dichiarato illustrativo e con comando di pausa');
 
 // 6. Moduli
 console.log('6. Moduli e consenso');

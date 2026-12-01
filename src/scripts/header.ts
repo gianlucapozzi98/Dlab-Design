@@ -61,10 +61,9 @@ export function initHeader() {
         const y = window.scrollY;
         const down = y > lastY + 4;
         const up = y < lastY - 4;
-        const inTour = !!document.querySelector('[data-tour] .is-active');
         if (!header.contains(document.activeElement) && menu.hidden) {
-          if (down && y > 240 && !inTour) header.classList.add('is-hidden');
-          if (up || y < 120 || inTour) header.classList.remove('is-hidden');
+          if (down && y > 240) header.classList.add('is-hidden');
+          if (up || y < 120) header.classList.remove('is-hidden');
         }
         lastY = y;
         ticking = false;

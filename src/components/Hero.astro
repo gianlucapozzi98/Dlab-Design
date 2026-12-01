@@ -1,0 +1,412 @@
+---
+/**
+ * HERO — «Dal vuoto al progetto»: un timelapse in cui la stanza vuota si arreda da sola.
+ * I pezzi arrivano uno dopo l'altro (prima le strutture, poi gli arredi, infine gli oggetti)
+ * e la luce passa dal giorno alla sera. Camera ferma.
+ * - Con movimento: livelli sovrapposti animati da src/scripts/hero.ts (≈ 6 s, una volta, con Pausa e Rivedi).
+ * - Senza movimento / senza JS: la stanza arredata, ferma.
+ * Livelli e tempi: src/data/hero.json, generato da scripts/hero-layers.py (sorgente: scripts/hero-spec.json).
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import hero from '../data/hero.json';
+import { CTA } from '../data/site';
+import vuota from '../assets/hero/vuota.jpg';
+import guscio from '../assets/hero/guscio.jpg';
+import finale from '../assets/hero/finale.jpg';
+
+type Livello = { id: string; x: number; y: number; w: number; h: number; t: number; d: number; tipo: string; dir?: string; dx?: number; dy?: number };
+
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/hero/livelli/*.png', { eager: true });
+const W = hero.w;
+const H = hero.h;
+const pct = (v: number, of: number) => `${+((v / of) * 100).toFixed(4)}%`;
+const livelli = (hero.livelli as Livello[]).map((l) => {
+  const src = files[`../assets/hero/livelli/${l.id}.png`]?.default;
+  if (!src) throw new Error(`Livello dell'hero mancante: src/assets/hero/livelli/${l.id}.png (esegui scripts/hero-layers.py)`);
+  return {
+    ...l,
+    src,
+    style: `left:${pct(l.x, W)};top:${pct(l.y, H)};width:${pct(l.w, W)};height:${pct(l.h, H)}`,
+    // spostamenti iniziali in percentuale del livello stesso (scalano con lo schermo)
+    xp: l.dx ? +((l.dx / l.w) * 100).toFixed(3) : 0,
+    yp: l.dy ? +((l.dy / l.h) * 100).toFixed(3) : 0,
+  };
+});
+const plateSizes = '(min-width: 760px) 94vw, 220vw';
+---
+
+<section class="hero" id="hero" aria-labelledby="hero-title" data-hero data-durata={hero.durata} data-luce={`${hero.luce.t},${hero.luce.d}`} data-finale={`${hero.finale.t},${hero.finale.d}`}>
+  <figure class="hero__frame">
+    <div class="hero__stage">
+      <div class="hero__plate" style={`--ar:${W}/${H}`}>
+        <div class="hb hb--finale" data-finale>
+          <Picture
+            src={finale}
+            formats={['avif', 'webp']}
+            widths={[960, W]}
+            sizes={plateSizes}
+            quality={62}
+            alt="Visualizzazione di un soggiorno arredato: divano grigio ad angolo con cuscini arancio e beige, mobile TV basso bianco e legno scuro, due tavolini sovrapposti, mensole bianche con libri e due lampade ad anello."
+            loading="eager"
+          />
+        </div>
+        <div class="hb hb--vuota" data-vuota>
+          <Picture src={vuota} formats={['avif', 'webp']} widths={[960, W]} sizes={plateSizes} quality={58} alt="" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="hb hb--guscio" data-guscio>
+          <Picture src={guscio} formats={['avif', 'webp']} widths={[960, W]} sizes={plateSizes} quality={58} alt="" loading="lazy" />
+        </div>
+        <div class="hero__layers" aria-hidden="true">
+          {
+            livelli.map((l) => (
+              <div
+                class="hl"
+                style={l.style}
+                data-l={l.id}
+                data-tipo={l.tipo}
+                data-dir={l.dir}
+                data-t={l.t}
+                data-d={l.d}
+                data-xp={l.xp || undefined}
+                data-yp={l.yp || undefined}
+              >
+                <Picture src={l.src} formats={['avif', 'webp']} widths={[l.w]} sizes={pct(l.w, W)} quality={64} alt="" loading="lazy" decoding="async" />
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="hero__bar" aria-hidden="true"><span data-hero-bar></span></div>
+      <button type="button" class="hero__ctl mono" data-hero-ctl hidden>
+        <svg class="hero__ico hero__ico--pausa" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z" /></svg>
+        <svg class="hero__ico hero__ico--play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 1 11 6l-8.5 5z" /></svg>
+        <svg class="hero__ico hero__ico--rivedi" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M10.2 4.2A4.5 4.5 0 1 0 10.5 7" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M11.4 1v4.2H7.2z" /></svg>
+        <span data-hero-ctl-label>Pausa</span>
+      </button>
+    </div>
+    <figcaption class="hero__cap mono">
+      <span class="tag--quota">TAV. 01</span>
+      <span>Immagine illustrativa</span>
+      <span class="sr-only">. Animazione di circa sei secondi: la stanza vuota si arreda pezzo per pezzo, dalla luce del giorno a quella della sera.</span>
+    </figcaption>
+    <span class="hero__mark hero__mark--tl" aria-hidden="true"></span>
+    <span class="hero__mark hero__mark--tr" aria-hidden="true"></span>
+    <span class="hero__mark hero__mark--bl" aria-hidden="true"></span>
+    <span class="hero__mark hero__mark--br" aria-hidden="true"></span>
+  </figure>
+
+  <div class="hero__intro">
+    <p class="mono hero__kicker">D-Labdesign · Treviglio</p>
+    <h1 class="hero__title h1" id="hero-title">Dove volumi e materiali si incontrano.</h1>
+    <div class="hero__actions btn-row">
+      <a class="btn" href={CTA.href}>{CTA.label}</a>
+      <a class="btn btn--ghost" href="#il-lab">Il Lab</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { afterFirstImage } from '../scripts/ready';
+  afterFirstImage().then(() => import('../scripts/hero').then((m) => m.initHero()));
+</script>
+
+<style>
+  .hero {
+    --fx: 0.6;
+    --fy: 0.52;
+    display: grid;
+    gap: var(--s-5);
+    padding: calc(var(--nav-h) + 14px) var(--margin) var(--s-7);
+    background: var(--c-lucido);
+  }
+  @media (min-width: 760px) {
+    .hero {
+      height: 100svh;
+      min-height: 620px;
+      max-height: 1200px;
+      grid-template-rows: minmax(0, 1fr) auto;
+      padding-bottom: var(--s-6);
+    }
+  }
+
+  /* ---------------- la tavola ---------------- */
+  .hero__frame {
+    position: relative;
+    display: grid;
+    min-height: 0;
+    margin: 0;
+  }
+  .hero__stage {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1.04;
+    background: var(--c-lucido-2);
+    container-type: size;
+  }
+  @media (min-width: 560px) {
+    .hero__stage {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  @media (min-width: 760px) {
+    .hero__stage {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+  }
+  /* cover in CSS puro (unità del contenitore), con il punto focale centrato se possibile */
+  .hero__plate {
+    --pw: max(100cqw, 100cqh * var(--ar));
+    --ph: max(100cqh, 100cqw / (var(--ar)));
+    --ox: clamp((100cqw - var(--pw)) / 2, (0.5 - var(--fx)) * var(--pw), (var(--pw) - 100cqw) / 2);
+    --oy: clamp((100cqh - var(--ph)) / 2, (0.5 - var(--fy)) * var(--ph), (var(--ph) - 100cqh) / 2);
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--pw);
+    height: var(--ph);
+    transform: translate(calc(-50% + var(--ox)), calc(-50% + var(--oy)));
+  }
+  .hb,
+  .hero__layers {
+    position: absolute;
+    inset: 0;
+  }
+  .hero__plate :global(picture),
+  .hero__plate :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .hero__plate :global(img) {
+    object-fit: fill;
+  }
+  .hl {
+    position: absolute;
+    /* rivelazione "costruita": un fronte morbido che avanza nella direzione del montaggio */
+    --r: 1;
+    --soft: 22%;
+    --dir: to top;
+  }
+
+  /* Versione statica (default e «riduci movimento»): solo la stanza arredata */
+  .hb--vuota,
+  .hb--guscio,
+  .hero__layers,
+  .hero__bar {
+    display: none;
+  }
+
+  /* ---------------- Versione animata (html.motion) ---------------- */
+  /* ordine dei piani: vuota (giorno) → guscio (sera) → arredi → finale */
+  :global(.motion) .hb--vuota {
+    display: block;
+    z-index: 1;
+  }
+  :global(.motion) .hb--guscio {
+    display: block;
+    z-index: 2;
+    opacity: 0;
+  }
+  :global(.motion) .hero__layers {
+    display: block;
+    z-index: 3;
+  }
+  :global(.motion) .hb--finale {
+    z-index: 4;
+    opacity: 0;
+  }
+  :global(.motion) .hero__bar {
+    display: block;
+  }
+  :global(.motion) .hl {
+    opacity: 0;
+    visibility: hidden;
+  }
+  :global(.motion) .hl[data-tipo='build'] {
+    -webkit-mask-image: linear-gradient(var(--dir), #000 calc(var(--r) * (100% + var(--soft)) - var(--soft)), transparent calc(var(--r) * (100% + var(--soft))));
+    mask-image: linear-gradient(var(--dir), #000 calc(var(--r) * (100% + var(--soft)) - var(--soft)), transparent calc(var(--r) * (100% + var(--soft))));
+  }
+  .hl[data-dir='down'] {
+    --dir: to bottom;
+  }
+  .hl[data-dir='left'] {
+    --dir: to left;
+  }
+  .hl[data-dir='right'] {
+    --dir: to right;
+  }
+  .hero.is-playing .hl {
+    will-change: transform, opacity;
+  }
+
+  /* avanzamento e comando */
+  .hero__bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    z-index: 6;
+    background: color-mix(in srgb, var(--c-lucido) 35%, transparent);
+  }
+  .hero__bar span {
+    display: block;
+    height: 100%;
+    background: var(--c-quota);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+  }
+  .hero__ctl {
+    position: absolute;
+    right: var(--s-3);
+    bottom: calc(var(--s-3) + 2px);
+    z-index: 7;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    padding: 0 var(--s-4) 0 var(--s-3);
+    background: var(--c-lucido);
+    color: var(--c-inchiostro);
+    border: 1px solid var(--c-filo);
+    font-size: 0.8125rem;
+    letter-spacing: var(--track-mono);
+    text-transform: uppercase;
+    transition: border-color var(--d-2) var(--ease), background-color var(--d-2) var(--ease);
+  }
+  .hero__ctl[hidden] {
+    display: none;
+  }
+  .hero__ctl:hover {
+    border-color: var(--c-inchiostro);
+  }
+  /* icona secondo lo stato: pausa mentre gira, riproduci quando è fermo, rivedi alla fine */
+  .hero__ico {
+    width: 12px;
+    height: 12px;
+    flex: none;
+    fill: currentColor;
+    display: none;
+  }
+  .hero__ctl:not([data-state]) .hero__ico--pausa,
+  .hero__ctl[data-state='playing'] .hero__ico--pausa,
+  .hero__ctl[data-state='paused'] .hero__ico--play,
+  .hero__ctl[data-state='ended'] .hero__ico--rivedi {
+    display: block;
+  }
+
+  .hero__cap {
+    position: absolute;
+    left: var(--s-3);
+    bottom: calc(var(--s-3) + 2px);
+    z-index: 7;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--s-3);
+    min-height: 32px;
+    padding: 0.35em 0.7em;
+    background: var(--c-lucido);
+    color: var(--c-grafite);
+    font-size: 0.75rem;
+    letter-spacing: var(--track-mono);
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  @media (max-width: 559px) {
+    .hero__cap {
+      top: var(--s-3);
+      bottom: auto;
+    }
+  }
+  .hero__cap .tag--quota {
+    color: var(--c-quota-testo);
+  }
+
+  /* la tavola: segni di taglio agli angoli */
+  .hero__mark {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    color: var(--c-grafite);
+    pointer-events: none;
+  }
+  .hero__mark::before,
+  .hero__mark::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  .hero__mark::before {
+    width: 100%;
+    height: 1px;
+    top: 50%;
+  }
+  .hero__mark::after {
+    height: 100%;
+    width: 1px;
+    left: 50%;
+  }
+  .hero__mark--tl {
+    left: -14px;
+    top: -14px;
+  }
+  .hero__mark--tr {
+    right: -14px;
+    top: -14px;
+  }
+  .hero__mark--bl {
+    left: -14px;
+    bottom: -14px;
+  }
+  .hero__mark--br {
+    right: -14px;
+    bottom: -14px;
+  }
+  @media (max-width: 559px) {
+    .hero__mark {
+      display: none;
+    }
+  }
+
+  /* ---------------- testo ---------------- */
+  .hero__intro {
+    display: grid;
+    gap: var(--s-3);
+    align-content: start;
+    padding-top: var(--s-2);
+  }
+  .hero__kicker {
+    color: var(--c-grafite);
+  }
+  .hero__title {
+    margin: 0;
+    max-width: 21ch;
+    font-size: clamp(2.1rem, 0.7rem + 3.5vw, 4.75rem);
+    line-height: 0.96;
+  }
+  .hero__actions {
+    margin-top: var(--s-3);
+  }
+  @media (min-width: 960px) {
+    .hero__intro {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto 1fr;
+      column-gap: var(--s-7);
+      padding-top: var(--s-3);
+    }
+    .hero__kicker {
+      grid-column: 1 / -1;
+    }
+    .hero__actions {
+      grid-column: 2;
+      grid-row: 2;
+      align-self: start;
+      justify-content: flex-end;
+      margin: 0;
+      padding-top: 0.6rem;
+    }
+  }
+</style>
