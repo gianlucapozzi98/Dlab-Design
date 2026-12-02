@@ -7,7 +7,8 @@
 - Nessuna immagine stock, nessuna immagine generata con AI. Dettagli, diritti e liberatorie in `IMMAGINI.md`.
 
 ## Marchio
-- Marchio D-Labdesign: del cliente. Nel sito c’è una **ricostruzione vettoriale provvisoria** dal raster del sito attuale, da sostituire col file ufficiale.
+- Marchio «D-Lab Design · Salini design»: del cliente. Nel sito c’è una **ricostruzione vettoriale** (01/12/2026) del logo raster fornito dal cliente, da confrontare col file ufficiale se esiste.
+- Nelle scritte del marchio, convertite in tracciati: **URW Gothic** e **Nimbus Sans Narrow** (URW++, AGPL-3.0 con eccezione per i font, che ne consente l’uso nei documenti).
 
 ## Caratteri (self-hosted, sottoinsieme latino)
 - **Hanken Grotesk** — Alfredo Marco Pradil, SIL Open Font License 1.1 (pacchetto `@fontsource-variable/hanken-grotesk`).

@@ -59,7 +59,8 @@ Le 4 foto del tour inviate da Gianluca tramite Google Foto **non sono state usat
 | `src/assets/news/salone-2012-stand.jpg` | Lo stand di D-Labdesign al Salone del Mobile di Bergamo | Sito attuale, news 19/11/2012 | Del cliente. Da confermare. | 590×395 | News | Lo stand di D-Labdesign al Salone del Mobile di Bergamo |
 | `src/assets/news/salone-2012-ingresso.jpg` | Ingresso dello stand al Salone del Mobile (non usata) | Sito attuale, news 19/11/2012 | Del cliente. Da confermare. | 590×395 | Non usata | — |
 | `src/assets/news/notte-rosa-2017-invito.jpg` | Invito grafico all’Open Day GREEN Project / Notte Rosa | Sito attuale, news 05/07/2017 | Grafica del cliente; contiene loghi di terzi in piccolo. Da confermare. | 960×936 | News | Invito grafico all’Open Day GREEN Project / Notte Rosa |
-| `src/assets/sito-attuale/logo-originale.jpg` | Logo D-LAB DESIGN raster | Sito attuale (company_logo.jpg) | Marchio del cliente | 160×80 | Solo riferimento per la ricostruzione vettoriale provvisoria | — |
+| `src/assets/sito-attuale/logo-originale.jpg` | Logo D-LAB DESIGN raster | Sito attuale (company_logo.jpg) | Marchio del cliente | 160×80 | Vecchio logo, solo riferimento storico | — |
+| `src/assets/logo/riferimento.png` | Nuovo logo «D-Lab Design · Salini design» (raster, sfocato) | Fornito da Gianluca il 01/12/2026 | Marchio del cliente | 225×225 | Riferimento della ricostruzione vettoriale | — |
 
 ## Grafica e disegni (non fotografie)
 
@@ -70,7 +71,7 @@ Le 4 foto del tour inviate da Gianluca tramite Google Foto **non sono state usat
 | Soglia (Studio 01) | Disegno concettuale in SVG | «Studio concettuale, non realizzato» |
 | Schema di Alcentro | Schema in SVG, posizioni indicative | «Schema, non in scala · posizioni indicative» |
 | Pianta di CASA \| 01 | **Disegno reale** del cliente (foto del disegno a mano) | «Disegno di progetto · dal cliente» |
-| Marchio (`src/components/Logo.astro`, icone in `public/`) | Ricostruzione vettoriale PROVVISORIA dal raster 160×80 | Da sostituire col file ufficiale |
+| Marchio (`src/assets/logo/logo.svg`, `marchio.svg`; icone e `logo.png` in `public/`) | Ricostruzione vettoriale del nuovo logo (01/12/2026): forme e colori misurati sul raster del cliente, scritte con caratteri simili convertite in tracciati (URW Gothic, Nimbus Sans Narrow: AGPL con eccezione per i font) | Da confrontare col file ufficiale, se esiste |
 
 ## Hero (timelapse della home)
 

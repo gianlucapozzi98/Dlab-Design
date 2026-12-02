@@ -15,7 +15,7 @@
   --c-quota: #d6402b; /* linee di quota (grafica: 3,9:1 su lucido) */
   --c-quota-testo: #b4301e; /* rosso per testo piccolo su chiaro (5,1:1) */
   --c-quota-chiaro: #f0644a; /* rosso per testo su scuro (5,6:1 su inchiostro) */
-  --c-marchio: #2a1c0a; /* bruno del logo originale */
+  --c-marchio: #64564b; /* bruno della D nel marchio (src/assets/logo/logo.svg) */
   --c-carta-scura: #1c1f24; /* piani su sezioni scure */
   --c-grafite-chiaro: #b9bcc2; /* testo secondario su scuro (9,6:1) */
 

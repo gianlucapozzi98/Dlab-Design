@@ -11,7 +11,7 @@ Fonti: [`DIREZIONE-ARTISTICA-D-LABDESIGN.md`](DIREZIONE-ARTISTICA-D-LABDESIGN.md
 
 ## Stato in breve
 
-- **Pronto da vedere e da far approvare**, non da pubblicare così com'è: mancano le foto definitive del tour, il logo vettoriale, alcuni dati societari e la validazione dei testi legali (elenco più sotto).
+- **Pronto da vedere e da far approvare**, non da pubblicare così com'è: mancano le foto definitive della visita allo studio, la conferma del logo (ora ricostruito in vettoriale dal nuovo file del cliente), alcuni dati societari e la validazione dei testi legali (elenco più sotto).
 - La visita allo studio (pagina Il Lab, «Esplora lo studio») usa **foto provvisorie vere** dello studio (inaugurazione 2012, Melting Studio), dichiarate come provvisorie.
 - L'hero usa due immagini **illustrative** (stanza vuota e stanza arredata): origine e diritti da confermare (vedi [`IMMAGINI.md`](IMMAGINI.md)).
 - I moduli **non hanno ancora un backend**: senza `PUBLIC_FORM_ENDPOINT` preparano un'email e lo dicono chiaramente, senza mai scrivere «inviato».
@@ -59,7 +59,7 @@ src/
   data/         site.ts (dati del cliente), hero.json (generato), tour.json, opening.ts, faq.ts
   scripts/      motion.ts (Lenis+GSAP, curve uniche), hero.ts, consent.ts, forms.ts…
   styles/       tokens.css (palette, tipografia, spaziature, curve e durate), global.css
-scripts/        hero-layers.py + hero-spec.json (livelli dell'hero), trace-tour.mjs (rilievo dalle foto), icons.mjs (favicon), verify.mjs (controlli)
+scripts/        hero-layers.py + hero-spec.json (livelli dell'hero), trace-tour.mjs (rilievo dalle foto), icons.mjs (favicon, icone e logo.png dal marchio vettoriale), verify.mjs (controlli)
 public/         .htaccess, _redirects, _headers, robots.txt, icone
 ```
 
@@ -125,7 +125,7 @@ Se il cliente fornisce panorami 360° o un video di cammino, «Esplora lo studio
 ## Cosa serve ancora dal cliente
 
 1. **Le 4 foto originali del tour** (`tour-01…04`, dall'esterno all'interno), con autore e diritti. Le foto di Google Foto non si possono incorporare via link. Meglio ancora: **panorami 360°** o un breve **video di cammino** stabilizzato.
-2. **Logo vettoriale ufficiale** (SVG o PDF), colori e carattere del marchio. Quello nel sito è una ricostruzione provvisoria.
+2. **Logo**: il 01/12/2026 è arrivato il nuovo marchio «D-Lab Design · Salini design» (raster 225×225, sfocato). Nel sito c'è la **ricostruzione vettoriale** (`src/assets/logo/logo.svg`, `marchio.svg` per le icone), con forme e colori misurati sull'originale. Le scritte sono rese con caratteri simili (URW Gothic per «LAB DESIGN», Nimbus Sans Narrow per «salini design»): se esiste il file ufficiale (SVG, PDF, AI) o si conoscono i caratteri originali, si sostituisce e si rilancia `node scripts/icons.mjs`.
 3. **Pianta e disegni reali** dello showroom e dei progetti (CAD o PDF). Oggi l'unico disegno reale è la pianta a mano di CASA | 01.
 4. **Progetti realizzati** oltre ai tre del sito attuale: foto originali ad alta risoluzione, descrizione, materiali, e cosa si può dire su luogo, anno e cliente.
 5. **Ragione sociale e forma da usare** (S.r.l. Salini? D-Labdesign come insegna?), **REA**, **capitale sociale**, **PEC**, eventuale socio unico o liquidazione. Oggi sono segnaposto rossi nel footer.
@@ -228,7 +228,7 @@ Screenshot a 1440 e 390 px, con movimento ridotto e banner cookie: `docs/screens
 | 10 | Meta title ≤ 60 | ✅ (accorciato in automatico) |
 | 11 | Meta description ≤ 155 con CTA | ✅ |
 | 12 | Open Graph / Twitter 1200×630 con foto vera | ✅ generata in build dalla foto del cortile |
-| 13 | Favicon completa | ⚠️ generata dal logo ricostruito: rigenerare col vettoriale ufficiale (`node scripts/icons.mjs`) |
+| 13 | Favicon completa | ✅ dal marchio ricostruito in vettoriale (`node scripts/icons.mjs`); da rigenerare se arriva il file ufficiale |
 | 14 | Canonical, www/https, 301, LocalBusiness | ✅ `FurnitureStore` con orari confermati, senza valutazioni |
 | 15 | robots.txt | ✅ |
 | 16 | sitemap.xml | ✅ (senza 404 né pannello) |
