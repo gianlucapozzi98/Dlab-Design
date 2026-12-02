@@ -5,18 +5,22 @@ Si aggiorna **dopo ogni produzione**.
 
 ## Produzioni
 
-| Mese | # | Formato | Tema | Categoria | Progetto / fonte | Foto usate | Schema grafico |
-|---|---|---|---|---|---|---|---|
-| 2026-12 | 1 | Carosello 7 | Dal foglio alla cucina | Competenza e processo | Casa \| 01 | casa-01: tutte e 6 | Foto a tutto schermo + cartiglio «Tav.» |
-| 2026-12 | 2 | Singolo | Non c'è progetto senza un'idea | Identità e filosofia | Frase sulla parete d'ingresso | opening/mg_9963 (ritaglio) | Tipografico su carta, linea rossa verticale |
-| 2026-12 | 3 | Carosello 7 | Quattro modi per portare luce in un negozio | Educativo | Negozio \| Tabaccheria | prima, durante, 9482a, 9463a, 9471a, 9472a | Foto incorniciata + quota rossa + numero |
-| 2026-12 | 4 | Singolo | Martedì e mercoledì su appuntamento | Esperienza cliente e territorio | Orari e indirizzo dello showroom | opening/mg_9873 (ritaglio) | Fondo scuro, foto in alto, settimana a schema |
+Dicembre 2026, versione 2. Il cliente ha chiesto «più pulito, puntare sui lavori»: questa versione sostituisce la prima.
+
+| Mese | # | Formato | Lavoro | Taglio | Foto usate |
+|---|---|---|---|---|---|
+| 2026-12 | 1 | Singolo | Casa \| 01 | Prima e dopo | casa-01: prima, dopo-01 |
+| 2026-12 | 2 | Carosello 6 | Negozio \| Tabaccheria | Per materiali, poi prima e dopo | 9482a, 9471a, 9463a, durante, 9472a (ritaglio), prima |
+| 2026-12 | 3 | Carosello 3 | Negozio \| Abbigliamento | «Il freddo e il caldo» | negozio5, fiori, mensole (metà destra), dettaglio01 (metà sinistra) |
+| 2026-12 | 4 | Singolo | Casa \| 01 | Su misura, falegnameria | dopo-03 |
+
+**Linea grafica scelta dal cliente (da mantenere):** pulita. Fondo carta #EEEDE8, foto grandi, una riga di testo per immagine (etichetta in mono più frase breve), marchio piccolo in basso a destra. Niente cartigli, quote o elementi decorativi.
 
 ## Già usati: non ripetere senza un motivo
 
-- **Messaggi:** il percorso «prima → disegno → cantiere → dopo»; la falegnameria interna (solo citata, mai mostrata); la frase «Non c'è progetto senza un'idea»; la luce negli spazi commerciali; l'appuntamento del martedì e del mercoledì.
-- **Progetti:** Casa | 01 (tutto), Tabaccheria (quasi tutto: resta solo img-9477a).
-- **Schemi grafici:** cartiglio sulla foto, carosello educativo con quota, tipografico con linea verticale, scuro con schema della settimana.
+- **Tutte le foto dei tre lavori documentati** (resta solo tabaccheria img-9477a, che però mostra prodotti di marca).
+- **Tagli già fatti:** prima e dopo (Casa 01 e Tabaccheria), il racconto per materiali, metallo e legno, il su misura della falegnameria.
+- **Dalla prima versione, mai pubblicata:** la frase sulla parete d'ingresso «Non c'è progetto senza un'idea» e il post sull'appuntamento del martedì e del mercoledì. Restano disponibili per i prossimi mesi.
 
 ## Temi ancora da esplorare
 
