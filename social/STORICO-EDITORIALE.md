@@ -26,7 +26,7 @@ Dicembre 2026, versione 2. Il cliente ha chiesto «più pulito, puntare sui lavo
 
 - **I lavori recenti pubblicati su Instagram:** priorità assoluta, servono le foto e qualche riga di descrizione.
 - **La falegnameria:** macchine, lavorazioni, persone (se ci sono foto e permessi).
-- **Negozio | Abbigliamento:** «il freddo e il caldo», metallo e legno (foto a bassa risoluzione, 960 px: servono originali migliori).
+- **Negozio | Abbigliamento con foto migliori:** le foto attuali sono a 960 px; con originali in alta risoluzione si può riproporre a tutto schermo.
 - **Volumi e materiali:** campioni e accostamenti, partendo dai materiali reali dei progetti.
 - **Lo showroom oggi:** foto recenti degli ambienti esposti.
 - **Le persone del Lab:** solo con foto autentiche e liberatorie.
