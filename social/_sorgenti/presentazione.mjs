@@ -1,110 +1,173 @@
-// Presentazione PDF per il cliente (16:9) della produzione di un mese.
-// Uso: cd social/_sorgenti && node presentazione.mjs 2026-12
+// Presentazione PDF per il cliente (16:9) e anteprima del feed di un batch.
+// Regole: social/MASTER-PROMPT.md §12. Un solo sfondo di pagina in contrasto con le slide,
+// nessun riquadro, bordo o ombra dietro le grafiche, grafiche mai ritagliate né modificate.
+// Uso: cd social/_sorgenti && node presentazione.mjs batch-001
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-import { writeFileSync, rmSync, readdirSync, statSync } from 'node:fs';
+import { writeFileSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '../..');
-const mese = process.argv[2] ?? '2026-12';
-const dir = resolve(root, 'social', mese);
+const batch = process.argv[2] ?? 'batch-001';
+const dir = resolve(root, 'social/productions', batch);
 const url = (p) => pathToFileURL(p).href;
 const font = (p) => url(resolve(here, 'node_modules', p));
 const LOGO = url(resolve(root, 'src/assets/logo/logo.svg'));
-const { PRESENTAZIONE: P } = await import(`./${mese}-presentazione.mjs`);
+const { PRESENTAZIONE: P } = await import(`./${batch}-presentazione.mjs`);
 
-const slidesOf = (item) => {
-  const p = join(dir, item.path);
-  return statSync(p).isDirectory()
-    ? readdirSync(p).filter((f) => f.endsWith('.jpg')).sort().map((f) => url(join(p, f)))
-    : [url(p)];
-};
+// Sfondo di pagina: grafite scura. Le slide sono quasi tutte su carta chiara (#EEEDE8):
+// un fondo crema o bianco si confonderebbe. Verificato a vista dopo ogni render.
+const BG = P.sfondoPagina ?? '#4a4b50';
+const INK = '#f2f1ec';
+const MUTED = '#c4c6cb';
+const ACCENT = '#f0644a';
+
+const slidesOf = (c) => readdirSync(join(dir, c.path)).filter((f) => f.endsWith('.png')).sort().map((f) => url(join(dir, c.path, f)));
+const contenuti = P.contenuti.map((c, i) => ({ ...c, n: i + 1, slides: slidesOf(c) }));
 
 const css = `
 @font-face{font-family:'Hanken';src:url(${font('@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2')}) format('woff2');font-weight:100 900}
 @font-face{font-family:'Plex';src:url(${font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2')}) format('woff2');font-weight:500}
 @page{size:1920px 1080px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hanken',sans-serif;color:#14161a;-webkit-font-smoothing:antialiased}
-.pg{width:1920px;height:1080px;position:relative;overflow:hidden;background:#eeede8;page-break-after:always;padding:96px 110px}
+html,body{background:${BG}}
+body{font-family:'Hanken',sans-serif;color:${INK};-webkit-font-smoothing:antialiased}
+.pg{width:1920px;height:1080px;position:relative;overflow:hidden;background:${BG};page-break-after:always}
 .pg:last-child{page-break-after:auto}
-.lbl{font-family:'Plex';font-weight:500;font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#3a3e44}
-.r{color:#b4301e}
-h1{font-size:120px;font-weight:580;letter-spacing:-.04em;line-height:.98}
-h2{font-size:64px;font-weight:580;letter-spacing:-.03em;line-height:1.02}
-p,li{font-size:26px;line-height:1.45;color:#3a3e44}
-.logo{position:absolute;right:110px;bottom:80px;height:72px}
-.num{position:absolute;left:110px;bottom:80px}
-.thumbs{display:grid;gap:18px}
-.thumbs img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;box-shadow:0 18px 40px -24px rgba(20,22,26,.5)}
-.cap{white-space:pre-line;font-size:22px;line-height:1.5;color:#14161a;background:#fff;padding:28px 32px;border-radius:2px}
-.tag{display:inline-block;border:1.5px solid #3a3e44;padding:6px 12px;margin-right:10px}
-table{border-collapse:collapse;width:100%}
-td{font-size:26px;padding:22px 0;border-top:1.5px solid #c9c8c2;vertical-align:top;color:#14161a}
+.lbl{font-family:'Plex';font-weight:500;font-size:19px;letter-spacing:.1em;text-transform:uppercase;color:${MUTED}}
+.acc{color:${ACCENT}}
+h1{font-size:112px;font-weight:580;letter-spacing:-.04em;line-height:.98}
+h2{font-size:56px;font-weight:580;letter-spacing:-.03em;line-height:1.04}
+p{font-size:25px;line-height:1.45;color:${MUTED}}
+img.art{display:block}
+.foot{position:absolute;left:96px;right:96px;bottom:44px;display:flex;justify-content:space-between;align-items:center}
+.cap{white-space:pre-line;font-size:19px;line-height:1.5;color:${INK}}
 `;
 
+const tot = { n: 0 };
 const pages = [];
-const tot = 2 + P.contenuti.length + 1;
-const piede = (n) => `<div class="num lbl">${P.titoloBreve} · ${n} / ${tot}</div><img class="logo" src="${LOGO}">`;
+const foot = () => `<div class="foot"><span class="lbl">${P.cliente} · ${P.titoloBreve}</span><span class="lbl">${String(++tot.n).padStart(2, '0')}</span></div>`;
 
-// Copertina
-pages.push(`<section class="pg" style="display:flex;flex-direction:column;justify-content:space-between">
-  <div class="lbl">${P.account}</div>
-  <div><div class="lbl r" style="margin-bottom:30px">${P.sottotitolo}</div><h1>${P.titolo}</h1></div>
-  <div style="display:flex;justify-content:space-between;align-items:flex-end"><p>${P.nota}</p><img src="${LOGO}" style="height:110px"></div>
-</section>`);
-
-// Panoramica
-const prime = P.contenuti.map((c) => slidesOf(c)[0]);
-pages.push(`<section class="pg">
-  <div class="lbl r">Il piano del mese</div>
-  <h2 style="margin-top:20px;max-width:1300px">${P.idea}</h2>
-  <p style="margin-top:22px;max-width:1300px">${P.ideaTesto}</p>
-  <div class="thumbs" style="grid-template-columns:repeat(4,1fr);gap:40px;margin-top:56px;width:1240px">
-    ${P.contenuti.map((c, i) => `<div><img src="${prime[i]}"><div class="lbl" style="margin-top:18px">${c.quando}</div><div style="font-size:24px;margin-top:6px;font-weight:560">${c.formato}</div><div style="font-size:22px;color:#3a3e44">${c.lavoro}</div></div>`).join('')}
+// 1 · Copertina: le quattro copertine in fila, intere, sullo sfondo unico.
+pages.push(() => `<section class="pg">
+  <div style="position:absolute;left:96px;top:88px;right:96px;display:flex;justify-content:space-between;align-items:flex-start">
+    <div><div class="lbl">${P.account}</div><div class="lbl acc" style="margin-top:44px">${P.sottotitolo}</div>
+    <h1 style="margin-top:20px">${P.titolo}</h1>
+    <p style="margin-top:26px;max-width:900px">${P.direzione}</p></div>
+    <div style="width:150px;height:150px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><img src="${LOGO}" style="height:96px"></div>
   </div>
-  ${piede(2)}
+  <div style="position:absolute;left:96px;right:96px;bottom:110px;display:flex;gap:28px;justify-content:flex-end">
+    ${contenuti.map((c) => `<img class="art" src="${c.slides[0]}" style="height:400px">`).join('')}
+  </div>
+  ${foot()}
 </section>`);
 
-// Un contenuto per pagina
-P.contenuti.forEach((c, i) => {
-  const sl = slidesOf(c);
-  const cols = sl.length === 1 ? 1 : 3;
-  const w = sl.length === 1 ? 600 : 960;
-  pages.push(`<section class="pg">
-    <div style="display:grid;grid-template-columns:${w}px 1fr;gap:90px;height:100%">
-      <div style="display:flex;align-items:center"><div class="thumbs" style="grid-template-columns:repeat(${cols},1fr);width:${w}px">${sl.map((s) => `<img src="${s}">`).join('')}</div></div>
-      <div style="padding-bottom:90px">
-        <div class="lbl r">${String(i + 1).padStart(2, '0')} · ${c.quando}</div>
-        <h2 style="margin-top:16px">${c.titolo}</h2>
-        <div style="margin-top:22px"><span class="lbl tag">${c.formato}</span><span class="lbl tag">${c.lavoro}</span></div>
-        <p style="margin-top:24px">${c.perche}</p>
-        <div class="lbl" style="margin-top:34px;margin-bottom:12px">Testo del post</div>
-        <div class="cap">${c.didascalia}</div>
+// 2 · Il piano
+pages.push(() => `<section class="pg">
+  <div style="position:absolute;left:96px;top:88px;width:1300px">
+    <div class="lbl acc">Il piano</div>
+    <h2 style="margin-top:18px">${P.idea}</h2>
+    <p style="margin-top:20px">${P.ideaTesto}</p>
+  </div>
+  <div style="position:absolute;left:96px;right:96px;top:420px;display:grid;grid-template-columns:repeat(4,1fr);gap:56px">
+    ${contenuti.map((c) => `<div style="border-top:2px solid ${ACCENT};padding-top:22px">
+      <div class="lbl">Proposta ${c.n} · ${c.quando}</div>
+      <div style="font-size:36px;font-weight:580;letter-spacing:-.02em;margin-top:14px">${c.titolo}</div>
+      <div class="lbl" style="margin-top:12px;color:${INK}">${c.formato}</div>
+      <div style="font-size:22px;color:${MUTED};margin-top:6px">${c.lavoro}</div>
+      <p style="font-size:21px;margin-top:18px">${c.perche}</p></div>`).join('')}
+  </div>
+  ${foot()}
+</section>`);
+
+// 3 · Un post singolo per pagina; i caroselli a gruppi di 3 slide, tutte grandi.
+for (const c of contenuti) {
+  const head = (extra = '') => `<div class="lbl acc">Proposta ${c.n} · ${c.formato}${extra}</div><h2 style="margin-top:14px">${c.titolo}</h2><div class="lbl" style="margin-top:12px">${c.lavoro} · ${c.quando}</div>`;
+  if (c.slides.length === 1) {
+    pages.push(() => `<section class="pg">
+      <img class="art" src="${c.slides[0]}" style="position:absolute;left:96px;top:72px;height:864px">
+      <div style="position:absolute;left:880px;top:72px;width:900px">${head()}<p style="margin-top:28px">${c.perche}</p></div>
+      ${foot()}
+    </section>`);
+    continue;
+  }
+  for (let i = 0; i < c.slides.length; i += 3) {
+    const gruppo = c.slides.slice(i, i + 3);
+    pages.push(() => `<section class="pg">
+      <div style="position:absolute;left:96px;top:56px;right:96px;display:flex;justify-content:space-between;align-items:baseline">
+        <div class="lbl acc">Proposta ${c.n} · ${c.formato} · ${c.titolo}</div><div class="lbl">${c.lavoro}</div></div>
+      <div style="position:absolute;left:96px;right:96px;top:150px;display:flex;justify-content:center;gap:40px">
+        ${gruppo.map((s, k) => `<div><img class="art" src="${s}" style="height:700px"><div class="lbl" style="margin-top:14px">Slide ${i + k + 1} / ${c.slides.length}</div></div>`).join('')}
       </div>
-    </div>
-    ${piede(3 + i)}
-  </section>`);
-});
+      ${foot()}
+    </section>`);
+  }
+}
 
-// Cosa serve dal cliente
-pages.push(`<section class="pg">
-  <div class="lbl r">Prima di pubblicare</div>
-  <h2 style="margin-top:20px">Cosa ci serve da voi</h2>
-  <table style="margin-top:50px;width:1400px">${P.richieste.map((r, i) => `<tr><td style="width:90px" class="lbl r">${String(i + 1).padStart(2, '0')}</td><td>${r}</td></tr>`).join('')}</table>
-  ${piede(tot)}
+// 4 · Testi dei post (se richiesti)
+if (P.conTesti) {
+  pages.push(() => `<section class="pg">
+    <div style="position:absolute;left:96px;top:72px" class="lbl acc">Testi dei post</div>
+    <div style="position:absolute;left:96px;right:96px;top:130px;display:grid;grid-template-columns:repeat(4,1fr);gap:48px">
+      ${contenuti.map((c) => `<div><div class="lbl" style="color:${INK}">Proposta ${c.n} · ${c.titolo}</div><div class="cap" style="margin-top:16px">${c.didascalia}</div></div>`).join('')}
+    </div>
+    ${foot()}
+  </section>`);
+}
+
+// 5 · Cosa serve dal cliente
+pages.push(() => `<section class="pg">
+  <div style="position:absolute;left:96px;top:88px;width:1400px">
+    <div class="lbl acc">Prima di pubblicare</div>
+    <h2 style="margin-top:18px">Cosa ci serve da voi</h2>
+    ${P.richieste.map((r, i) => `<div style="display:grid;grid-template-columns:90px 1fr;border-top:1.5px solid #6a6c71;padding:24px 0;${i === 0 ? 'margin-top:48px' : ''}"><span class="lbl acc">${String(i + 1).padStart(2, '0')}</span><span style="font-size:27px;line-height:1.4">${r}</span></div>`).join('')}
+  </div>
+  ${foot()}
 </section>`);
 
+// 6 · Anteprima del feed (ultima pagina): griglia a 3 colonne, il più recente in alto a sinistra.
+const feedHtml = (scale = 1) => {
+  const ordine = [...contenuti].reverse();
+  const w = 300 * scale, g = 4 * scale;
+  return `<div style="width:${3 * w + 2 * g}px">
+    <div style="display:flex;align-items:center;gap:${28 * scale}px;margin-bottom:${30 * scale}px">
+      <div style="width:${120 * scale}px;height:${120 * scale}px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center"><img src="${LOGO}" style="height:${78 * scale}px"></div>
+      <div><div style="font-size:${30 * scale}px;font-weight:600">${P.handle}</div><div style="font-size:${20 * scale}px;color:${MUTED};margin-top:${6 * scale}px">D-Labdesign by Arredamenti Salini · Treviglio</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,${w}px);gap:${g}px">
+      ${ordine.map((c) => `<img class="art" src="${c.slides[0]}" style="width:${w}px;height:${w * 1.25}px">`).join('')}
+    </div></div>`;
+};
+pages.push(() => `<section class="pg">
+  <div style="position:absolute;left:96px;top:88px;width:640px">
+    <div class="lbl acc">Anteprima del feed</div>
+    <h2 style="margin-top:18px">Come appariranno sul profilo</h2>
+    <p style="margin-top:22px">${P.notaFeed}</p>
+  </div>
+  <div style="position:absolute;right:160px;top:88px">${feedHtml(1.02)}</div>
+  ${foot()}
+</section>`);
+
+const html = (body) => `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`;
 const tmp = resolve(here, '_presentazione.html');
-writeFileSync(tmp, `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>${css}</style></head><body>${pages.join('')}</body></html>`);
 const browser = await chromium.launch();
-const page = await browser.newPage();
+const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+
+writeFileSync(tmp, html(pages.map((f) => f()).join('')));
 await page.goto(url(tmp), { waitUntil: 'load' });
 await page.evaluate(() => document.fonts.ready);
-const out = resolve(dir, P.file);
-await page.pdf({ path: out, width: '1920px', height: '1080px', printBackground: true });
+const pdf = resolve(dir, P.file);
+await page.pdf({ path: pdf, width: '1920px', height: '1080px', printBackground: true });
+
+// Anteprima del feed come immagine a sé (1080×1350)
+await page.setViewportSize({ width: 1080, height: 1350 });
+writeFileSync(tmp, html(`<div style="width:1080px;height:1350px;display:flex;align-items:center;justify-content:center;background:${BG}">${feedHtml(1.0)}</div>`));
+await page.goto(url(tmp), { waitUntil: 'load' });
+await page.evaluate(() => document.fonts.ready);
+await page.screenshot({ path: resolve(dir, 'feed-preview.png') });
+
 await browser.close();
 rmSync(tmp, { force: true });
-console.log('ok', out);
+console.log('ok', pdf, `${tot.n} pagine`);

@@ -1,0 +1,28 @@
+{
+  "client": "D-Labdesign by Arredamenti Salini",
+  "instagram": "@arredamenti_salini",
+  "annualCollaboration": {
+    "active": false,
+    "note": "Collaborazione annuale (48 post) non attivata. Non conteggiare nulla finché l'utente non la conferma."
+  },
+  "lastOfficialPostNumber": 0,
+  "officialPosts": [],
+  "nonOfficialContent": [
+    {
+      "batch": "batch-001",
+      "kind": "initial-commercial-proposal",
+      "officialNumbering": "pending: chiedere all'utente se la proposta entra nello storico ufficiale",
+      "producedOn": "2026-12-02",
+      "version": 2,
+      "items": [
+        { "id": "proposta-01", "title": "Prima e dopo (Casa | 01)", "type": "single", "slides": 1, "status": "awaiting-approval", "publishedOn": null, "path": "social/productions/batch-001/proposta-01/post.png" },
+        { "id": "proposta-02", "title": "Luce, legno e vetro (Negozio | Tabaccheria)", "type": "carousel", "slides": 6, "status": "awaiting-approval", "publishedOn": null, "path": "social/productions/batch-001/proposta-02/" },
+        { "id": "proposta-03", "title": "Il freddo e il caldo (Negozio | Abbigliamento)", "type": "carousel", "slides": 3, "status": "awaiting-approval", "publishedOn": null, "path": "social/productions/batch-001/proposta-03/", "notes": "Da confermare che sia un lavoro del cliente; foto originali a 960 px." },
+        { "id": "proposta-04", "title": "Su misura (Casa | 01)", "type": "single", "slides": 1, "status": "awaiting-approval", "publishedOn": null, "path": "social/productions/batch-001/proposta-04/post.png" }
+      ],
+      "history": [
+        "v1 (2026-12-02): stile «tavola tecnica» con cartigli e quote; sostituita su richiesta del cliente («più pulito, puntare sui lavori»). Resta nella cronologia git (commit c3cb801)."
+      ]
+    }
+  ]
+}

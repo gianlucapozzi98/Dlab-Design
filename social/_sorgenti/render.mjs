@@ -1,5 +1,5 @@
 // Genera le grafiche social di D-Labdesign (1080×1350, 4:5) da HTML con Playwright.
-// Uso: cd social/_sorgenti && npm i && node render.mjs 2026-12
+// Uso: cd social/_sorgenti && npm i && node render.mjs batch-001
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -12,7 +12,7 @@ const asset = (p) => pathToFileURL(resolve(root, 'src/assets', p)).href;
 const font = (p) => pathToFileURL(resolve(here, 'node_modules', p)).href;
 const LOGO = asset('logo/logo.svg');
 
-const mese = process.argv[2] ?? '2026-12';
+const mese = process.argv[2] ?? 'batch-001';
 const { SLIDES } = await import(`./${mese}.mjs`);
 
 const css = `
@@ -54,14 +54,14 @@ p.lead{font-size:38px;line-height:1.32;font-weight:420;letter-spacing:-.01em}
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 for (const s of SLIDES) {
-  const out = resolve(root, 'social', mese, s.file);
+  const out = resolve(root, 'social/productions', mese, s.file);
   mkdirSync(dirname(out), { recursive: true });
   const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><style>${css}${s.css ?? ''}</style></head><body>${s.html({ asset, LOGO })}</body></html>`;
   const tmp = resolve(here, '_slide.html');
   writeFileSync(tmp, html);
   await page.goto(pathToFileURL(tmp).href, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: out, type: 'jpeg', quality: 92 });
+  await page.screenshot({ path: out, type: 'png' });
   console.log('ok', s.file);
 }
 await browser.close();

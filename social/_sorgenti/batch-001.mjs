@@ -1,4 +1,4 @@
-// Produzione dicembre 2026, versione 2 («più pulita, i lavori protagonisti»).
+// Batch 001: proposta iniziale (dicembre 2026), versione 2 («più pulita, i lavori protagonisti»).
 // Piano e motivazioni in social/2026-12/PIANO.md.
 // Solo fatti dai testi del cliente (src/content/progetti/**) e da ciò che si vede nelle foto.
 
@@ -24,7 +24,7 @@ const piede = (LOGO, sx, dx = '') => `
 
 /* 1 · POST · Casa | 01, prima e dopo */
 const post1 = {
-  file: '01-post-casa-01-prima-dopo.jpg',
+  file: 'proposta-01/post.png',
   css,
   html: ({ asset, LOGO }) => `
 <div class="s">
@@ -38,7 +38,7 @@ const post1 = {
 
 /* 2 · CAROSELLO · Negozio | Tabaccheria */
 const tab = (n, img, pos, testo) => ({
-  file: `02-carosello-tabaccheria/${n}.jpg`,
+  file: `proposta-02/slide-${n}.png`,
   css,
   html: ({ asset, LOGO }) => `
 <div class="s">
@@ -48,7 +48,7 @@ const tab = (n, img, pos, testo) => ({
 });
 const car2 = [
   {
-    file: '02-carosello-tabaccheria/01.jpg',
+    file: 'proposta-02/slide-01.png',
     css,
     html: ({ asset, LOGO }) => `
 <div class="s dark">
@@ -65,7 +65,7 @@ const car2 = [
   tab('04', 'durante.jpg', '50% 30%', 'Il controsoffitto nasconde la luce: una fascia continua lungo la parete.'),
   tab('05', 'img-9472a.jpg', '0% 70%;transform:scale(1.6);transform-origin:6% 100%', 'Il vetro protegge senza fermare lo sguardo.'),
   {
-    file: '02-carosello-tabaccheria/06.jpg',
+    file: 'proposta-02/slide-06.png',
     css,
     html: ({ asset, LOGO }) => `
 <div class="s">
@@ -80,7 +80,7 @@ const car2 = [
 
 /* 3 · CAROSELLO · Negozio | Abbigliamento (foto originali piccole: sempre in cornice, mai ingrandite) */
 const ab = (n, inner, testo) => ({
-  file: `03-carosello-abbigliamento/${n}.jpg`,
+  file: `proposta-03/slide-${n}.png`,
   css,
   html: ({ asset, LOGO }) => `
 <div class="s">
@@ -90,7 +90,7 @@ const ab = (n, inner, testo) => ({
 });
 const car3 = [
   {
-    file: '03-carosello-abbigliamento/01.jpg',
+    file: 'proposta-03/slide-01.png',
     css,
     html: ({ asset, LOGO }) => `
 <div class="s">
@@ -108,7 +108,7 @@ const car3 = [
 
 /* 4 · POST · Casa | 01, il dettaglio su misura */
 const post4 = {
-  file: '04-post-casa-01-su-misura.jpg',
+  file: 'proposta-04/post.png',
   css,
   html: ({ asset, LOGO }) => `
 <div class="s dark">

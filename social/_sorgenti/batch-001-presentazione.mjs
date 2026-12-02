@@ -1,17 +1,22 @@
-// Testi della presentazione al cliente, dicembre 2026. Didascalie uguali a social/2026-12/PIANO.md.
+// Testi della presentazione al cliente, batch 001 (proposta iniziale, dicembre 2026). Didascalie uguali a PIANO.md.
 export const PRESENTAZIONE = {
-  file: 'D-Labdesign-Social-Dicembre-2026.pdf',
-  account: 'Instagram · @arredamenti_salini',
+  file: 'presentazione-D-Labdesign-batch-001.pdf',
+  direzione: 'Direzione creativa: fondo carta, foto grandi, una riga di testo. I lavori parlano da soli.',
+  cliente: 'D-Labdesign by Arredamenti Salini',
+  handle: 'arredamenti_salini',
+  account: 'D-Labdesign by Arredamenti Salini · Instagram @arredamenti_salini',
+  conTesti: true,
+  notaFeed: 'I quattro contenuti nell’ordine di pubblicazione: il più recente in alto a sinistra. Le immagini sono in formato 4:5, intere. Il profilo attuale non è incluso nell’anteprima.',
   sottotitolo: 'Piano social · Dicembre 2026',
   titolo: 'I vostri lavori,<br>protagonisti.',
-  titoloBreve: 'Social · Dicembre 2026',
+  titoloBreve: 'Proposta social · Dicembre 2026',
   nota: 'Proposta da approvare: 4 contenuti, 2 post e 2 caroselli.',
   idea: 'Quattro contenuti, tre lavori, una linea pulita.',
   ideaTesto:
     'Foto grandi, una sola riga di testo e il marchio piccolo: parlano i progetti. Ogni contenuto racconta un lavoro da un punto di vista diverso: la trasformazione, i materiali, il carattere, il su misura.',
   contenuti: [
     {
-      path: '01-post-casa-01-prima-dopo.jpg',
+      path: 'proposta-01',
       quando: 'Settimana 1',
       formato: 'Post',
       lavoro: 'Casa | 01',
@@ -26,7 +31,7 @@ Cucina e zona giorno rifatte da cima a fondo: murature, cartongessi, pavimenti, 
 #DLabdesign #ArredamentiSalini #Treviglio #primaedopo #ristrutturazione #interiordesign`,
     },
     {
-      path: '02-carosello-tabaccheria',
+      path: 'proposta-02',
       quando: 'Settimana 2',
       formato: 'Carosello · 6 slide',
       lavoro: 'Negozio | Tabaccheria',
@@ -41,7 +46,7 @@ Scorrete fino in fondo per vedere com’era prima 👉
 #DLabdesign #ArredamentiSalini #Treviglio #arredonegozi #retaildesign #primaedopo`,
     },
     {
-      path: '03-carosello-abbigliamento',
+      path: 'proposta-03',
       quando: 'Settimana 3',
       formato: 'Carosello · 3 slide',
       lavoro: 'Negozio | Abbigliamento',
@@ -54,7 +59,7 @@ Interni progettati e realizzati per un negozio di abbigliamento. Le strutture in
 #DLabdesign #ArredamentiSalini #Treviglio #arredonegozi #retaildesign #metalloelegno`,
     },
     {
-      path: '04-post-casa-01-su-misura.jpg',
+      path: 'proposta-04',
       quando: 'Settimana 4',
       formato: 'Post',
       lavoro: 'Casa | 01',

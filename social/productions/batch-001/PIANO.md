@@ -1,8 +1,9 @@
-# Produzione social — dicembre 2026 (versione 2)
+# Batch 001 — Proposta iniziale, dicembre 2026 (versione 2)
 
 Account: Instagram **@arredamenti_salini** (D-Labdesign by Arredamenti Salini, Treviglio).
 Formato: 1080×1350 (4:5). Lingua: italiano, si dà del **voi**.
-Grafiche in `social/2026-12/`. Per rigenerarle dalle sorgenti in `social/_sorgenti/`: `npm i && node render.mjs 2026-12`.
+PNG 1080×1350 in `proposta-0N/`. PDF: `presentazione-D-Labdesign-batch-001.pdf`. Feed: `feed-preview.png`.
+Per rigenerare: `cd social/_sorgenti && npm i && node render.mjs batch-001 && node presentazione.mjs batch-001`.
 
 **Indicazione del cliente:** più pulito, i lavori protagonisti.
 **Scelta grafica:** fondo carta, foto grandi, una sola riga di testo per immagine, marchio piccolo in basso. Niente riquadri, quote o elementi decorativi. Questa versione sostituisce la prima (nella cronologia git).
@@ -24,7 +25,7 @@ Casa | 01 compare due volte ma con scopi diversi: nel post 1 conta la trasformaz
 
 ---
 
-## 1 · Post — Casa | 01, prima e dopo
+## Proposta 1 · Post — Casa | 01, prima e dopo
 
 **Didascalia**
 
@@ -36,7 +37,7 @@ Casa | 01 compare due volte ma con scopi diversi: nel post 1 conta la trasformaz
 >
 > #DLabdesign #ArredamentiSalini #Treviglio #primaedopo #ristrutturazione #interiordesign
 
-## 2 · Carosello — Negozio | Tabaccheria, «Luce, legno e vetro.»
+## Proposta 2 · Carosello — Negozio | Tabaccheria, «Luce, legno e vetro.»
 
 Slide: 01 copertina · 02 pannelli materici · 03 ecolegno e laccato · 04 controsoffitto e luce · 05 vetro · 06 prima e dopo.
 Nella slide 05 ho tagliato la foto per togliere i marchi di terzi (Lotto, gratta e vinci).
@@ -51,7 +52,7 @@ Nella slide 05 ho tagliato la foto per togliere i marchi di terzi (Lotto, gratta
 >
 > #DLabdesign #ArredamentiSalini #Treviglio #arredonegozi #retaildesign #primaedopo
 
-## 3 · Carosello — Negozio | Abbigliamento, «Il freddo e il caldo.»
+## Proposta 3 · Carosello — Negozio | Abbigliamento, «Il freddo e il caldo.»
 
 Slide: 01 copertina · 02 il banco in legno · 03 montanti in metallo, ripiani bianchi e in vetro.
 Le foto originali sono piccole (960 px), quindi restano in cornice e non vengono ingrandite. Ho escluso le parti con pubblicità e insegne di terzi.
@@ -64,7 +65,7 @@ Le foto originali sono piccole (960 px), quindi restano in cornice e non vengono
 >
 > #DLabdesign #ArredamentiSalini #Treviglio #arredonegozi #retaildesign #metalloelegno
 
-## 4 · Post — Casa | 01, su misura
+## Proposta 4 · Post — Casa | 01, su misura
 
 **Didascalia**
 

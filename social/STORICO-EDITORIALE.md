@@ -5,7 +5,7 @@ Si aggiorna **dopo ogni produzione**.
 
 ## Produzioni
 
-Dicembre 2026, versione 2. Il cliente ha chiesto «più pulito, puntare sui lavori»: questa versione sostituisce la prima.
+Batch 001 (`productions/batch-001/`), proposta iniziale di dicembre 2026, versione 2. Il cliente ha chiesto «più pulito, puntare sui lavori»: questa versione sostituisce la prima.
 
 | Mese | # | Formato | Lavoro | Taglio | Foto usate |
 |---|---|---|---|---|---|
