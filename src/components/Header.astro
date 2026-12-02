@@ -8,7 +8,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 <header class="site-header" data-header>
   <div class="bar wrap">
     <a class="brand" href="/" aria-label="D-Labdesign, vai alla home">
-      <Logo />
+      <Logo eager />
     </a>
     <nav class="nav" aria-label="Principale">
       <ul role="list">
@@ -91,12 +91,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     gap: var(--s-5);
   }
   .brand {
+    --logo-h: 48px;
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    font-size: 15px;
     margin-right: auto;
-    padding: 6px 0;
+    padding: 4px 0;
   }
   .nav {
     display: none;

@@ -1,66 +1,39 @@
 ---
 /**
- * Marchio D-Labdesign — RICOSTRUZIONE VETTORIALE PROVVISORIA dal logo raster (160×80) del sito attuale.
- * Da sostituire con il file vettoriale ufficiale fornito dal cliente.
- * Il taglio a "S" è una maschera: funziona su qualsiasi fondo (currentColor).
+ * Marchio «D-Lab Design · Salini design»: il blocco rosso con la S, la D bruna con la S bianca,
+ * «salini design» e «LAB DESIGN».
+ * Vettoriale ricostruito il 01/12/2026 dal logo raster fornito dal cliente (src/assets/logo/riferimento.png):
+ * forme misurate sull'originale, scritte convertite in tracciati. Da confermare col file ufficiale, se esiste.
+ * È un file esterno (src/assets/logo/logo.svg): una richiesta sola, in cache per tutte le pagine.
+ * - tile: su fondi scuri il marchio sta su un riquadro chiaro, con i suoi colori originali.
  */
+import logo from '../assets/logo/logo.svg';
+
 interface Props {
-  mark?: boolean; // solo la "D"
+  alt?: string; // vuoto quando il contesto ha già un nome (es. il link con aria-label)
+  tile?: boolean;
   class?: string;
-  title?: string;
+  eager?: boolean;
 }
-const { mark = false, class: cls, title } = Astro.props;
-const id = `dlm-${Math.random().toString(36).slice(2, 8)}`;
+const { alt = '', tile = false, class: cls, eager = false } = Astro.props;
 ---
 
-<span class:list={['logo', cls, { 'logo--mark': mark }]}>
-  <svg class="logo__d" viewBox="168 0 330 470" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} focusable="false">
-    {title && <title>{title}</title>}
-    <defs>
-      <mask id={id} maskUnits="userSpaceOnUse" x="160" y="0" width="340" height="470">
-        <rect x="160" y="0" width="340" height="470" fill="#fff"></rect>
-        <path
-          d="M324 70C300 104 281 160 302 213C322 263 353 302 336 351C328 373 314 389 299 400"
-          fill="none"
-          stroke="#000"
-          stroke-width="7"
-          stroke-linecap="round"></path>
-      </mask>
-    </defs>
-    <path d="M175 8H300A190 227 0 0 1 300 462H175Z" fill="currentColor" mask={`url(#${id})`}></path>
-  </svg>
-  {
-    !mark && (
-      <span class="logo__w" aria-hidden="true">
-        <span>Lab</span>
-        <span>Design</span>
-      </span>
-    )
-  }
+<span class:list={['logo', cls, { 'logo--tile': tile }]}>
+  <img src={logo.src} width={logo.width} height={logo.height} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 </span>
 
 <style>
   .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42em;
-    color: var(--c-marchio);
-    line-height: 1;
+    display: inline-block;
+    line-height: 0;
   }
-  .logo__d {
-    height: 2.15em;
+  .logo img {
+    display: block;
+    height: var(--logo-h, 48px);
     width: auto;
   }
-  .logo__w {
-    display: grid;
-    font-weight: 800;
-    font-size: 0.74em;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    line-height: 0.95;
-  }
-  :global(.on-dark) .logo,
-  :global(.on-photo) .logo {
-    color: var(--c-lucido);
+  .logo--tile {
+    padding: var(--logo-pad, 14px);
+    background: #fff;
   }
 </style>

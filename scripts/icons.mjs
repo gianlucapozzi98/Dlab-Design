@@ -1,22 +1,38 @@
 #!/usr/bin/env node
-/** Genera favicon e icone dal marchio vettoriale (provvisorio) in public/. */
+/**
+ * Genera favicon, icone e logo raster in public/ dal marchio vettoriale (src/assets/logo/).
+ * - icone: il marchio senza scritte (marchio.svg): blocco rosso con la S e D bruna con la S bianca;
+ * - public/logo.png: il logo completo su bianco, per i dati strutturati (schema.org «logo»).
+ */
 import sharp from 'sharp';
 import fs from 'node:fs/promises';
-const D = 'M175 8H300A190 227 0 0 1 300 462H175Z';
-const S = 'M324 70C300 104 281 160 302 213C322 263 353 302 336 351C328 373 314 389 299 400';
-const square = (bg, fg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="${bg}"/>
-  <g transform="translate(256 256) scale(0.82) translate(-333 -235)"><path d="${D}" fill="${fg}"/><path d="${S}" fill="none" stroke="${bg}" stroke-width="8" stroke-linecap="round"/></g></svg>`;
+
+const marchio = await fs.readFile('src/assets/logo/marchio.svg', 'utf8');
+const logo = await fs.readFile('src/assets/logo/logo.svg', 'utf8');
+const vb = marchio.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+const inner = marchio.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+
+/** marchio centrato in un quadrato, occupando la frazione `fill` del lato */
+const square = (bg, fill) => {
+  const [x, y, w, h] = vb;
+  const side = Math.max(w, h) / fill;
+  const ox = x - (side - w) / 2;
+  const oy = y - (side - h) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${ox} ${oy} ${side} ${side}">${bg ? `<rect x="${ox}" y="${oy}" width="${side}" height="${side}" fill="${bg}"/>` : ''}${inner}</svg>`;
+};
+
 await fs.mkdir('public', { recursive: true });
-// favicon.svg: con maschera, si adatta al tema scuro
-await fs.writeFile('public/favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="98 -20 470 520"><style>path.d{fill:#2a1c0a}@media (prefers-color-scheme: dark){path.d{fill:#eeede8}}</style><mask id="m"><rect x="0" y="-100" width="700" height="700" fill="#fff"/><path d="${S}" stroke="#000" stroke-width="9" fill="none" stroke-linecap="round"/></mask><path class="d" d="${D}" mask="url(#m)"/></svg>\n`);
-const png = (svg, size) => sharp(Buffer.from(svg)).resize(size, size).png().toBuffer();
-const sq = square('#eeede8', '#2a1c0a');
+await fs.writeFile('public/favicon.svg', square(null, 1) + '\n');
+const png = (svg, size) => sharp(Buffer.from(svg), { density: 600 }).resize(size, size).png().toBuffer();
+const sq = square('#ffffff', 0.84);
 await fs.writeFile('public/apple-touch-icon.png', await png(sq, 180));
 await fs.writeFile('public/icon-192.png', await png(sq, 192));
 await fs.writeFile('public/icon-512.png', await png(sq, 512));
-await fs.writeFile('public/icon-maskable-512.png', await sharp(Buffer.from(square('#2a1c0a', '#eeede8').replace('scale(0.82)', 'scale(0.62)'))).resize(512, 512).png().toBuffer());
-// favicon.ico (PNG dentro ICO, 32×32)
-const p32 = await png(sq, 32);
+await fs.writeFile('public/icon-maskable-512.png', await png(square('#ffffff', 0.6), 512));
+await fs.writeFile('public/logo.png', await sharp(Buffer.from(logo), { density: 900 }).resize({ height: 600 }).flatten({ background: '#ffffff' }).png().toBuffer());
+
+// favicon.ico (PNG dentro ICO, 32×32): il marchio a tutto campo, senza margini
+const p32 = await png(square(null, 1), 32);
 const head = Buffer.alloc(22);
 head.writeUInt16LE(0, 0); head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
 head.writeUInt8(32, 6); head.writeUInt8(32, 7); head.writeUInt8(0, 8); head.writeUInt8(0, 9);
@@ -31,4 +47,4 @@ await fs.writeFile('public/site.webmanifest', JSON.stringify({
     { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
   ],
 }, null, 2) + '\n');
-console.log('icone generate in public/');
+console.log('icone e logo.png generati in public/');

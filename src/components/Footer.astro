@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
 
     <div class="foot-grid">
       <div class="foot-brand">
-        <Logo />
+        <Logo tile alt="D-Lab Design · Salini design" />
         <p class="lead">Dove volumi e materiali si incontrano.</p>
         <a class="btn btn--light" href={CTA.href}>{CTA.label}</a>
       </div>
@@ -107,11 +107,12 @@ const year = new Date().getFullYear();
     margin-top: var(--s-8);
   }
   .foot-brand {
+    --logo-h: 112px;
+    --logo-pad: 16px;
     grid-column: 1 / -1;
     display: grid;
     gap: var(--s-5);
     justify-items: start;
-    font-size: 18px;
   }
   .foot-brand .lead {
     font-size: var(--t-h3);
